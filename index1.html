@@ -1,0 +1,48 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <input type="button" class="btn" value="Generate" />
+    <div id="jokebox" class="items"></div>
+
+    <script>
+      const next = document.querySelector(".btn");
+      const elem = document.getElementById("jokebox");
+
+      next.addEventListener("click", () => {
+        fetdata();
+      });
+
+      const apiurl = "https://icanhazdadjoke.com";
+      //const apiurl = "https://jsonplaceholder.typicode.com/posts/1";
+
+      const fetdata = () => {
+        fetch(apiurl, {
+          headers: {
+            Accept: "application/json",
+          },
+        })
+          .then((res) => {
+            console.log(res);
+            return res.json();
+          })
+          .then((data) => {
+            console.log(data);
+            const ls = document.createElement("div");
+            ls.innerText = data.joke;
+            elem.append(ls);
+          })
+          .catch((err) => {
+            console.log(err);
+          })
+          .finally(() => {
+            console.log("Joke is done");
+          });
+      };
+      fetdata();
+    </script>
+  </body>
+</html>
